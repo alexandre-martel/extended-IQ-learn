@@ -1,0 +1,21 @@
+import numpy as np
+
+def soft_policy(Q):
+    """ Soft optimal policy, it tranforms a Q_expert table in a policy pi_expert and 
+    a value V to recreate a real expert"""
+    
+
+def soft_value_iteration(P, R, gamma, tol=1e-10, max_iter=100_000):
+    """Apply soft bellmann in a loop until convergence to obtain optimal Q for a given r
+    This is actually the expert creation."""
+    
+
+def inverse_soft_bellman(Q, P, gamma):
+    """ DO the opposite way and find the implicit reward r from a Q table"""
+
+
+def occupancy(P, piu, p0, gamma):
+    """frequency of every couple (s, a) (for eval purpose)"""
+
+def expected_return(P,R,p0, gamma):
+    """Score of a policy under the true Reward R (for eval purpose)"""
