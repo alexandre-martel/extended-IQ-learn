@@ -14,8 +14,8 @@ ACTION_NAMES = ["up", "down", "left", "right", "stay"]
 
 
 @dataclass
-class GrimWorld:
-    size:5
+class GridWorld:
+    size: int = 5
     start: tuple = (4, 0)
     goal: tuple = (0, 4)
     holes: tuple = ((2,2), (1,3))
@@ -31,7 +31,10 @@ class GrimWorld:
     def __post_init__(self):
         self.A = len(ACTIONS)
         self.S = (self.size)**2
+        
         self.P = self.build_P()
+        self.R = self.build_R()
+        self.p0 = self.build_p0()
         
 
 
@@ -41,6 +44,7 @@ class GrimWorld:
     def coords(self, s):
         return divmod(s,self.size)
 
+    # Intermediate func to build P
     def next_state(self, s, a):
         if s == self.idx(self.goal[0], self.goal[1]):
             return s
@@ -58,7 +62,20 @@ class GrimWorld:
         return P
 
     def state_reward(self):
+        state_r = np.full(self.S, self.step_reward)
+        state_r[self.idx(*self.goal)] = self.goal_reward
+        for hole in self.holes:
+            state_r[self.idx(*hole)] = self.hole_reward
+        return state_r
+
 
     def build_R(self):
+        R = np.repeat(self.state_reward()[:, None], self.A, axis=1)
+        return R
+
+    def build_p0(self):
+        p0 = np.zeros(self.S)
+        p0[self.idx(*self.start)] = 1
+        return p0
 
     
