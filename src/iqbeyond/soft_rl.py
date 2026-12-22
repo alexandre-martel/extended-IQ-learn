@@ -36,12 +36,29 @@ def soft_value_iteration(P, R, gamma, tol=1e-10, max_iter=100_000):
 
 def inverse_soft_bellman(Q, P, gamma):
     """ DO the opposite way and find the implicit reward r from a Q table"""
-
     return Q - gamma* P @ (logsumexp(Q, axis=-1))
 
 
-def occupancy(P, piu, p0, gamma):
-    """frequency of every couple (s, a) (for eval purpose)"""
+# For eval purpose
 
-def expected_return(P,R,p0, gamma):
+def occupancy(P, pi, p0, gamma):
+    """frequency of every couple (s, a) (for eval purpose)"""
+    S = P.shape[0]
+    A =  P.shape[1]
+    P_pi = np.zeros((S, S))
+    for s in range(S):
+        for t in range(S):          
+            for a in range(A):
+                P_pi[s, t] += pi[s, a] * P[s, a, t]
+
+    d = (1 - gamma) * np.linalg.solve(np.eye(S) - gamma * P_pi.T, p0)
+    return d[:, None] * pi                                     
+
+def expected_return(P,R, pi, p0, gamma):
     """Score of a policy under the true Reward R (for eval purpose)"""
+
+    S = P.shape[0]
+    P_pi = np.einsum("sa,sat->st", pi, P)                   
+    r_pi = (pi * R).sum(axis=1)                              
+    v = np.linalg.solve(np.eye(S) - gamma * P_pi, r_pi)      
+    return float(p0 @ v)                                     
