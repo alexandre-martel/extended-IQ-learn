@@ -28,7 +28,37 @@ class GrimWorld:
     R: np.ndarray = field(init=False)
     p0: np.ndarray = field(init=False)
 
+    def __post_init__(self):
+        self.A = len(ACTIONS)
+        self.S = (self.size)**2
+        self.P = self.build_P()
+        
+
+
     def idx(self, row, col):          
-        return row * 5 + col
+        return row * self.size + col
+    
     def coords(self, s):
-        return divmod(s,5)
+        return divmod(s,self.size)
+
+    def next_state(self, s, a):
+        if s == self.idx(self.goal[0], self.goal[1]):
+            return s
+        r, c = self.coords(s)
+        dr, dc = ACTIONS[a]
+        return self.idx(np.clip(r + dr, 0, self.size-1), np.clip(c + dc, 0, self.size-1))
+
+    def build_P(self):
+        P = np.zeros((self.S, self.A, self.S))
+        for s in range(self.S):
+            for a in range(self.A):
+                P[s, a, self.next_state(s,a)] += 1 - self.slip
+                for a2 in range(self.A):
+                    P[s, a, self.next_state(s,a2)] += self.slip/self.A
+        return P
+
+    def state_reward(self):
+
+    def build_R(self):
+
+    
