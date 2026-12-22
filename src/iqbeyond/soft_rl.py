@@ -20,7 +20,18 @@ def soft_value_iteration(P, R, gamma, tol=1e-10, max_iter=100_000):
     """Apply soft bellmann in a loop until convergence to obtain optimal Q for a given r
     This is actually the expert creation."""
 
-    
+    Q = np.zeros_like(R, dtype=float)
+    for _ in range(max_iter):
+        V = logsumexp(Q, axis=-1)
+        Q_new = R + gamma* P@V
+
+        if np.max(np.abs(Q_new - Q)) < tol: 
+            Q = Q_new         
+            break
+        Q = Q_new
+        
+    pi, V = soft_policy(Q)
+    return Q, V, pi
     
 
 def inverse_soft_bellman(Q, P, gamma):
