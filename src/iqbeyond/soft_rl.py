@@ -1,13 +1,26 @@
 import numpy as np
 
+def logsumexp(x, axis=-1):
+    m= np.max(x, axis=axis, keepdims=True)
+    return (m + np.log(np.sum(np.exp(x - m)))).squeeze(axis)
+
+
 def soft_policy(Q):
     """ Soft optimal policy, it tranforms a Q_expert table in a policy pi_expert and 
     a value V to recreate a real expert"""
+
+    V = logsumexp(Q, axis=-1)
+    pi = np.exp(Q - V[:, None])
+    return pi, V
+
+
     
 
 def soft_value_iteration(P, R, gamma, tol=1e-10, max_iter=100_000):
     """Apply soft bellmann in a loop until convergence to obtain optimal Q for a given r
     This is actually the expert creation."""
+
+    
     
 
 def inverse_soft_bellman(Q, P, gamma):
