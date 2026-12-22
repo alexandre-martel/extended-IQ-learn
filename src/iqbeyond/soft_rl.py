@@ -29,13 +29,15 @@ def soft_value_iteration(P, R, gamma, tol=1e-10, max_iter=100_000):
             Q = Q_new         
             break
         Q = Q_new
-        
+
     pi, V = soft_policy(Q)
     return Q, V, pi
     
 
 def inverse_soft_bellman(Q, P, gamma):
     """ DO the opposite way and find the implicit reward r from a Q table"""
+
+    return Q - gamma* P @ (logsumexp(Q, axis=-1))
 
 
 def occupancy(P, piu, p0, gamma):
