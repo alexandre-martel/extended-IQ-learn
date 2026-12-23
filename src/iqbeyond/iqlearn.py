@@ -35,5 +35,19 @@ def train(loss_fn, S, A, steps=3000, lr=0.05, seed=0, init_std=0.0):
         opt.zero_grad()      
         loss.backward()
         opt.step()
-        
+
     return Q.detach().numpy()
+
+def fit_from_demos(demos, S, A, gamma=0.9, alpha=0.5, **train_kwargs):
+    s = torch.as_tensor(demos["s"], dtype=torch.long)          
+    a = torch.as_tensor(demos["a"], dtype=torch.long)     
+    s2 = torch.as_tensor(demos["s_next"], dtype=torch.long)
+    done = torch.as_tensor(demos["done"], dtype=torch.float64)
+    return train(lambda Q: iq_loss(Q, s, a, s2, done, gamma, alpha), S, A, **train_kwargs)
+
+
+def fit_exact(rho_E, P, gamma=0.9, alpha=0.5, **train_kwargs):
+    S, A = rho_E.shape
+    rho = torch.as_tensor(rho_E, dtype=torch.float64)
+    Pt = torch.as_tensor(P, dtype=torch.float64)
+    return train(lambda Q: iq_loss_exact(Q, rho_E, P, gamma, alpha), S, A, **train_kwargs)
