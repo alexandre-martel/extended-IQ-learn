@@ -1,4 +1,4 @@
-from iqbeyond.gridworld import GridWorld
+from extended.gridworld import GridWorld
 env = GridWorld()
 print(env.P.shape, env.R.shape)         
 print(env.P.sum(axis=2).min(), env.P.sum(axis=2).max())  
