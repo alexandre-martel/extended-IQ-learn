@@ -22,3 +22,26 @@ def test_3a_concavity_same_policy_from_any_init():
     for pi in policies[1:]:
         assert np.max(np.abs(pi[visited] - policies[0][visited])) < 1e-2
 
+def test_3b_exact_occupancy_recovers_expert_policy():
+    env, pi_E, rho_E = setup()
+
+    pi, _ = soft_policy(fit_exact(rho_E, env.P, GAMMA, ALPHA))
+    
+    # Test of the divergence between the 2 policies
+    d_E = rho_E.sum(axis=1)                      
+    kl = np.sum(d_E * np.sum(pi_E * np.log(pi_E / pi), axis=1))   #  weighted KL(pi_E || pi)
+    assert kl < 1e-3
+
+    #Test of the expected return between the 2 policies
+    ret_E = expected_return(env.P, env.R, pi_E, env.p0, GAMMA)
+    assert expected_return(env.P, env.R, pi, env.p0, GAMMA) > 0.99 * ret_E
+
+
+def test_3c_sampled_demos_reach_expert_return():
+    env, pi_E, _ = setup()
+
+    demos = sample_demos(env, pi_E, n_traj=30, horizon=20, seed=0)
+    pi, _ = soft_policy(fit_from_demos(demos, env.S, env.A, GAMMA, ALPHA))
+    ret_E = expected_return(env.P, env.R, pi_E, env.p0, GAMMA)
+    
+    assert expected_return(env.P, env.R, pi, env.p0, GAMMA) > 0.95 * ret_E

@@ -50,4 +50,4 @@ def fit_exact(rho_E, P, gamma=0.9, alpha=0.5, **train_kwargs):
     S, A = rho_E.shape
     rho = torch.as_tensor(rho_E, dtype=torch.float64)
     Pt = torch.as_tensor(P, dtype=torch.float64)
-    return train(lambda Q: iq_loss_exact(Q, rho_E, P, gamma, alpha), S, A, **train_kwargs)
+    return train(lambda Q: iq_loss_exact(Q, rho, Pt, gamma, alpha), S, A, **train_kwargs)

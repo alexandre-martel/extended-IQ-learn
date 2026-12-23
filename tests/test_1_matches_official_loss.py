@@ -7,8 +7,14 @@ import pytest
 import torch
 from extended.iqlearn import iq_loss
 
+
+
 OFFICIAL = Path(__file__).resolve().parents[1] / "third_party" / "IQ-Learn" / "iq_learn"
 GAMMA, ALPHA = 0.9, 0.5
+
+
+
+
 
 @pytest.mark.skipif(not (OFFICIAL / "iq.py").exists(), reason="clone officiel absent")
 def test_same_value_as_official_iq_loss():

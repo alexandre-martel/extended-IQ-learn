@@ -1,9 +1,8 @@
 import numpy as np
 
 def logsumexp(x, axis=-1):
-    m= np.max(x, axis=axis, keepdims=True)
-    return (m + np.log(np.sum(np.exp(x - m)))).squeeze(axis)
-
+    m = np.max(x, axis=axis, keepdims=True)
+    return (m + np.log(np.sum(np.exp(x - m), axis=axis, keepdims=True))).squeeze(axis)
 
 def soft_policy(Q):
     """ Soft optimal policy, it tranforms a Q_expert table in a policy pi_expert and 

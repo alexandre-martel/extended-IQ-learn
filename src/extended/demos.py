@@ -3,7 +3,7 @@ import numpy as np
 def sample_demos(env, pi, n_traj, horizon=20, noise=0.0, seed=0):
 
     if noise<0.0 or noise > 1:
-        raise ValueError("noise is not in (0,1)")
+        raise ValueError("noise is not in [0,1]")
     
     rng = np.random.default_rng(seed)
 
@@ -14,7 +14,7 @@ def sample_demos(env, pi, n_traj, horizon=20, noise=0.0, seed=0):
     for _ in range(n_traj):
 
         s = rng.choice(env.S, p=env.p0)
-        for step in range(horizon):
+        for _ in range(horizon):
             if rng.random() < noise:
                 a = rng.integers(env.A)
             else:
@@ -26,9 +26,9 @@ def sample_demos(env, pi, n_traj, horizon=20, noise=0.0, seed=0):
             trajs_s2.append(s2)
             s = s2
 
-    dico = {
-        "s" : trajs_s, 
-        "a" : trajs_a, 
-        "s_next" : trajs_s2, 
-        "done" : done,
+    return {
+    "s": np.array(trajs_s),
+    "a": np.array(trajs_a),
+    "s_next": np.array(trajs_s2),
+    "done": np.zeros(n_traj * horizon),
     }
