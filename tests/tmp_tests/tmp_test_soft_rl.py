@@ -1,6 +1,6 @@
 import numpy as np
-from iqbeyond.gridworld import GridWorld
-from iqbeyond.soft_rl import *
+from extended.gridworld import GridWorld
+from extended.soft_rl import *
 
 print(logsumexp(np.array([[1., 2., 3.]]), axis=1))   # [3.4076]
 print(logsumexp(np.array([[1000., 1000.]]), axis=1)) # [1000.6931], pas inf

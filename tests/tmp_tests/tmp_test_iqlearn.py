@@ -1,5 +1,5 @@
 import torch
-from iqbeyond.iqlearn import iq_loss
+from extended.iqlearn import iq_loss
 N = 10
 s = torch.zeros(N, dtype=torch.long); a = s.clone(); s2 = s.clone()
 done = torch.zeros(N, dtype=torch.float64)
