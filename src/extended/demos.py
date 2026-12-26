@@ -11,14 +11,18 @@ def sample_demos(env, pi, n_traj, horizon=20, noise=0.0, seed=0):
     trajs_a = []
     trajs_s2 = []
     done = [0]*(n_traj*horizon)
+    noisy_list = []
     for _ in range(n_traj):
 
         s = rng.choice(env.S, p=env.p0)
         for _ in range(horizon):
-            if rng.random() < noise:
+            is_noisy = rng.random() < noise
+            if is_noisy:
                 a = rng.integers(env.A)
             else:
                 a = rng.choice(env.A, p=pi[s])
+
+            noisy_list.append(is_noisy)
             s2 = rng.choice(env.S, p=env.P[s, a])
 
             trajs_a.append(a)
@@ -31,4 +35,5 @@ def sample_demos(env, pi, n_traj, horizon=20, noise=0.0, seed=0):
     "a": np.array(trajs_a),
     "s_next": np.array(trajs_s2),
     "done": np.zeros(n_traj * horizon),
+    "noisy": np.array(noisy_list), 
     }
